@@ -1,4 +1,4 @@
-package villageperenoel;
+package villageperenoel.modele.personnage;
 
 public class Nourriture {
     private final String nom;

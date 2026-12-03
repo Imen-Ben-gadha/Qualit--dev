@@ -1,0 +1,16 @@
+
+/**
+ *Types de personnages (utilisé par la fabrique de personnages)
+ */
+package villageperenoel.modele.enums;
+
+public enum TypePersonnage {
+    LUTIN,
+    ELFE_POSTIER,
+    FEE_DE_NOEL,
+    ENFANT_VISITEUR,
+    RENNE,
+    LYCANTHROPE,
+    BONHOMME_DE_NEIGE,
+    ESPRIT_DU_NORD
+}
