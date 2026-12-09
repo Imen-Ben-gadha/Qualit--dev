@@ -1,11 +1,11 @@
-/**
- * Renne du traîneau du Père Noël : presque inoffensif
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class Renne extends Creature {
+/**
+ * Renne du traîneau du Père Noël : presque inoffensif
+ */
+public class Renne extends Creature {
 
     /**
      * Constructeur

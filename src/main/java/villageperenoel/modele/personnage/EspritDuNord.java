@@ -1,11 +1,11 @@
-/**
- * Esprit du Nord : créature fantastique des aurores boréales
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class EspritDuNord extends Creature implements EtreFantastique {
+/**
+ * Esprit du Nord : créature fantastique des aurores boréales
+ */
+public class EspritDuNord extends Creature implements EtreFantastique {
 
     /**
      * Constructeur

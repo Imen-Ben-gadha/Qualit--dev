@@ -1,8 +1,8 @@
+package villageperenoel.modele.personnage;
+
 /**
  * Être fantastique (lutin, fée de Noël, lycanthrope, bonhomme de neige, esprit du Nord)
  */
-package villageperenoel.modele.personnage;
-
 public interface EtreFantastique {
 
     /**

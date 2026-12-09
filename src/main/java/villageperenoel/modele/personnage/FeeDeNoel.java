@@ -1,11 +1,11 @@
-/**
- * Fée de Noël : elle travaille à l'atelier et se comporte en être fantastique
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class FeeDeNoel extends Humanoide implements Travailleur, EtreFantastique {
+/**
+ * Fée de Noël : elle travaille à l'atelier et se comporte en être fantastique
+ */
+public class FeeDeNoel extends Humanoide implements Travailleur, EtreFantastique {
 
     /**
      * Constructeur

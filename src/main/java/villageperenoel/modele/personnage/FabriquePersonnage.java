@@ -1,12 +1,12 @@
+package villageperenoel.modele.personnage;
+
+import villageperenoel.modele.enums.Sexe;
+import villageperenoel.modele.enums.TypePersonnage;
+
 /**
  * Fabrique de personnages (modèle de conception de construction)
  * Le reste du programme crée les personnages sans connaître leurs classes
  */
-package villageperenoel.modele.personnage;
-
-import villageperenoel.modele.enums.TypePersonnage;
-import villageperenoel.modele.enums.Sexe;
-
 public final class FabriquePersonnage {
 
     /**

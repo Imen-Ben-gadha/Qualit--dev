@@ -1,18 +1,18 @@
-/**
- * Lutin : il travaille, se divertit, se comporte en être fantastique
- * et peut devenir temporairement un lutin farceur
- */
 package villageperenoel.modele.personnage;
 
 import java.util.ArrayList;
 
-import villageperenoel.modele.enums.Sexe;
 import villageperenoel.modele.enums.Farce;
+import villageperenoel.modele.enums.Sexe;
 
-public final class Lutin extends Humanoide implements Travailleur, Divertissant, EtreFantastique {
-    public static final int EFFET_FARCE = 2;   // Effet d'une farce sur la magie des témoins
+/**
+ * Lutin : il travaille, se divertit, se comporte en être fantastique
+ * et peut devenir temporairement un lutin farceur
+ */
+public class Lutin extends Humanoide implements Travailleur, Divertissant, EtreFantastique {
+    public static final int EFFET_FARCE = 2;
 
-    private boolean farceur;   // Vrai si le lutin est farceur
+    private boolean farceur;
 
     /**
      * Constructeur

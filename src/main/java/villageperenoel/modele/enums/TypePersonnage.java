@@ -1,9 +1,8 @@
-
-/**
- *Types de personnages (utilisé par la fabrique de personnages)
- */
 package villageperenoel.modele.enums;
 
+/**
+ * Types de personnages (utilisé par la fabrique de personnages)
+ */
 public enum TypePersonnage {
     LUTIN,
     ELFE_POSTIER,

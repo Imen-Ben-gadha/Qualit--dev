@@ -1,9 +1,9 @@
-/**
- *Sortes de nourriture du village, chacune avec sa valeur nutritive
- */
- package villageperenoel.modele.enums;
+package villageperenoel.modele.enums;
 
- public enum Nourriture {
+/**
+ * Sortes de nourriture du village, chacune avec sa valeur nutritive
+ */
+public enum Nourriture {
     BISCUIT(10),
     CHOCOLAT_CHAUD(15),
     GUIMAUVE(6),
@@ -11,23 +11,21 @@
     SUCRE_ORGE(5),
     BONBON(4);
 
-    private final int valeurNutritive;   // Faim retirée quand on la mange
+    private final int valeurNutritive;
 
     /**
-    *Constructeur avec la valeur nutritive
-    *
-    * @param valeurNutritive faim retirée quand on mange cette nourriture
-    *
-    */
-
+     * Constructeur avec la valeur nutritive
+     *
+     * @param valeurNutritive faim retirée quand on mange cette nourriture
+     */
     Nourriture(int valeurNutritive) {
-    this.valeurNutritive = valeurNutritive;
+        this.valeurNutritive = valeurNutritive;
     }
 
     /**
-    *@return la valeur nutritive
-    */
+     * @return la valeur nutritive
+     */
     public int getValeurNutritive() {
-    return this.valeurNutritive;
+        return this.valeurNutritive;
     }
- }
+}

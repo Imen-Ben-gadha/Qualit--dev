@@ -1,12 +1,12 @@
-/**
- * Enfant visiteur : il se divertit partout où il va
- * et sa magie de Noël compte double
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class EnfantVisiteur extends Humanoide implements Divertissant {
+/**
+ * Enfant visiteur : il se divertit partout où il va
+ * et sa magie de Noël compte double
+ */
+public class EnfantVisiteur extends Humanoide implements Divertissant {
 
     /**
      * Constructeur

@@ -1,11 +1,11 @@
-/**
- * Créature : renne, lycanthrope, bonhomme de neige ou esprit du Nord
- * Les créatures peuvent dévorer des humanoïdes lors d'une rencontre funèbre
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
+/**
+ * Créature : renne, lycanthrope, bonhomme de neige ou esprit du Nord
+ * Les créatures peuvent dévorer des humanoïdes lors d'une rencontre funèbre
+ */
 public abstract class Creature extends Personnage {
 
     /**

@@ -1,11 +1,11 @@
-/**
- * Elfe postier : il trie les lettres au bureau de poste
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class ElfePostier extends Humanoide implements Travailleur {
+/**
+ * Elfe postier : il trie les lettres au bureau de poste
+ */
+public class ElfePostier extends Humanoide implements Travailleur {
 
     /**
      * Constructeur

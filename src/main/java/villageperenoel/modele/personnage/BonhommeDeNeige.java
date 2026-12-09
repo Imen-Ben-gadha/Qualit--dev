@@ -1,14 +1,14 @@
-/**
- * Bonhomme de neige vivant : il fond s'il reste trop longtemps en intérieur
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Sexe;
 
-public final class BonhommeDeNeige extends Creature implements EtreFantastique {
-    public static final int TOURS_MAX_INTERIEUR = 3;   // Tours en intérieur au-delà desquels il fond
+/**
+ * Bonhomme de neige vivant : il fond s'il reste trop longtemps en intérieur
+ */
+public class BonhommeDeNeige extends Creature implements EtreFantastique {
+    public static final int TOURS_MAX_INTERIEUR = 3;
 
-    private int toursEnInterieur;   // Tours passés d'affilée en intérieur
+    private int toursEnInterieur;
 
     /**
      * Constructeur
@@ -57,6 +57,5 @@ public final class BonhommeDeNeige extends Creature implements EtreFantastique {
         return false;
     }
 
-    // Accesseur
     public int getToursEnInterieur() { return this.toursEnInterieur; }
 }

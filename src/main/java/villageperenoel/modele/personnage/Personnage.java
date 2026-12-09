@@ -1,38 +1,33 @@
-/**
- * Personnage du village du Père Noël
- * Classe abstraite : un personnage est soit un humanoïde, soit une créature
- * Implémente Comparable pour pouvoir trier les personnages selon leur magie de Noël
- *
- * Invariant : la faim, la fatigue et la magie sont toujours entre 0 et MAX
- */
 package villageperenoel.modele.personnage;
 
 import villageperenoel.modele.enums.Nourriture;
 import villageperenoel.modele.enums.Sexe;
 
-public abstract  class Personnage implements Comparable<Personnage> {
-    // Bornes des indicateurs
-    public static final int MAX = 100;                  // Valeur maximale de la faim, fatigue et magie
-    public static final int MAGIE_DEPART = 50;          // Magie de Noël à la création
-    public static final int GAIN_ACTIVITE = 5;          // Magie gagnée à chaque activité propre
-    private static final int RECUPERATION_REPOS = 20;   // Fatigue récupérée à chaque repos
-    private static final int FATIGUE_ACTIVITE = 5;      // Fatigue causée par une activité propre
+/**
+ * Personnage du village du Père Noël
+ * Classe abstraite : un personnage est soit un humanoïde, soit une créature
+ *
+ * Invariant : la faim, la fatigue et la magie sont toujours entre 0 et MAX
+ */
+public abstract class Personnage {
+    public static final int MAX = 100;
+    public static final int MAGIE_DEPART = 50;
+    public static final int GAIN_ACTIVITE = 5;
+    private static final int RECUPERATION_REPOS = 20;
+    private static final int FATIGUE_ACTIVITE = 5;
 
-    // Caractéristiques
-    private final String nom;   // Nom du personnage
-    private final Sexe sexe;    // Sexe
-    private final int age;      // Âge
+    private final String nom;
+    private final Sexe sexe;
+    private final int age;
 
-    // Indicateurs
-    private int faim;      // Faim (0 = rassasié)
-    private int fatigue;   // Fatigue (0 = reposé)
-    private int magie;     // Magie de Noël
+    private int faim;
+    private int fatigue;
+    private int magie;
 
-    // États
-    private boolean enRepos;     // Se repose
-    private boolean auTravail;   // Est en train de travailler
-    private boolean bruyant;     // A fait du bruit récemment
-    private boolean vivant;      // Est vivant
+    private boolean enRepos;
+    private boolean auTravail;
+    private boolean bruyant;
+    private boolean vivant;
 
     /**
      * Constructeur : le personnage est rassasié, reposé et vivant
@@ -173,24 +168,12 @@ public abstract  class Personnage implements Comparable<Personnage> {
     }
 
     /**
-     * Compare deux personnages selon leur magie de Noël (utilisé par le tri)
-     *
-     * @param autre l'autre personnage
-     * @return un nombre négatif, nul ou positif
-     */
-    @Override
-    public int compareTo(Personnage autre) {
-        return this.magie - autre.magie;
-    }
-
-    /**
      * @param auTravail vrai si le personnage est en train de travailler
      */
     protected void setAuTravail(boolean auTravail) {
         this.auTravail = auTravail;
     }
 
-    // Accesseurs
     public String getNom() { return this.nom; }
     public Sexe getSexe() { return this.sexe; }
     public int getAge() { return this.age; }
@@ -204,8 +187,11 @@ public abstract  class Personnage implements Comparable<Personnage> {
 
     @Override
     public String toString() {
-        return this.nom + " (" + this.getClass().getSimpleName() + ", " + this.sexe + ", " + this.age + " ans)"
-                + " faim=" + this.faim + " fatigue=" + this.fatigue + " magie=" + this.magie
-                + (this.enRepos ? " [repos]" : "");
+        String texte = this.nom + " (" + this.getClass().getSimpleName() + ", " + this.sexe + ", " + this.age
+                + " ans) faim=" + this.faim + " fatigue=" + this.fatigue + " magie=" + this.magie;
+        if (this.enRepos) {
+            texte = texte + " [repos]";
+        }
+        return texte;
     }
 }
