@@ -59,4 +59,4 @@ La conception (diagrammes UML) est décrite dans la spécification (`docs/specif
 
 # Historique des prompts IA
 
-Fichier prompt.md
+[docs/prompts.md](docs/prompts.md).
