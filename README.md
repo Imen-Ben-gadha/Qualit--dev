@@ -4,6 +4,8 @@ Projet de Qualité de développement (IUT, S3) : simulation en Java
 - du **village du Père Noël** (TD3) ;
 - d'une **colonie de lycanthropes** (TD4).
 
+- https://github.com/Imen-Ben-gadha/Qualit--dev
+
 ## Lancer l'application
 
 Prérequis : Java 21 (ou plus) et Maven.
