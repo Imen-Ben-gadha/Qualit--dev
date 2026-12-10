@@ -2,13 +2,13 @@
 
 ## Lancer l'application
 
-Dans IntelliJ ou VS Code : lancer la classe `villageperenoel.Main`.
+Dans IntelliJ ou VS Code : lancer la classe `santavillage.Main`.
 
 En ligne de commande :
 
 ```bash
 mvn compile
-mvn exec:java -Dexec.mainClass=villageperenoel.Main
+mvn exec:java -Dexec.mainClass=santavillage.Main
 ```
 
 Au démarrage :
