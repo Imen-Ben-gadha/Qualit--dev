@@ -28,12 +28,14 @@ import villageperenoel.outils.Tri;
  */
 class VillageTest {
 
+    /** Singleton : il n'y a qu'un seul Père Noël */
     @Test
     void ilNYAQuUnSeulPereNoel() {
         assertSame(PereNoel.getInstance(), PereNoel.getInstance());
         assertSame(PereNoel.getInstance(), new Village("V", 100, 10).getPereNoel());
     }
 
+    /** On ne peut pas construire deux maisons du Père Noël */
     @Test
     void maisonPereNoelEstUnique() throws VillageException {
         Village village = new Village("V", 1000, 10);
@@ -41,6 +43,7 @@ class VillageTest {
         assertThrows(VillageException.class, () -> village.construire(new MaisonPereNoel("Autre", 100)));
     }
 
+    /** Le village refuse un bâtiment trop grand ou trop de places */
     @Test
     void superficieEtCapaciteSontLimitees() throws VillageException {
         Village village = new Village("V", 300, 5);
@@ -49,6 +52,7 @@ class VillageTest {
         assertThrows(VillageException.class, () -> village.construire(new Atelier("A3", 50, 2)));
     }
 
+    /** La tour de l'horloge additionne la magie des personnages */
     @Test
     void tourHorlogeCompteLaMagie() throws VillageException, BatimentException {
         Village village = new Village("V", 1000, 10);
@@ -63,6 +67,7 @@ class VillageTest {
         assertSame(atelier, village.trouverBatiment(lutin));
     }
 
+    /** Un transfert refusé laisse le personnage à sa place */
     @Test
     void transfertRefuseGardeLePersonnageEnPlace() throws BatimentException {
         Atelier atelier = new Atelier("Atelier", 100, 4);
@@ -74,6 +79,7 @@ class VillageTest {
         assertTrue(atelier.contient(fee));
     }
 
+    /** Un transfert réussi déplace le personnage */
     @Test
     void transfertDeplaceLePersonnage() throws BatimentException {
         Atelier atelier = new Atelier("Atelier", 100, 4);
@@ -86,6 +92,7 @@ class VillageTest {
         assertThrows(BatimentException.class, () -> PereNoel.getInstance().transferer(lutin, atelier, chalet));
     }
 
+    /** Le tri par insertion range les personnages par magie croissante */
     @Test
     void triParInsertionClasseParMagie() {
         Lutin a = new Lutin("A", Sexe.MALE, 1);
@@ -103,6 +110,7 @@ class VillageTest {
         assertSame(a, liste.get(2));
     }
 
+    /** L'horloge commence à 8h00 et avance de 10 minutes */
     @Test
     void horlogeAvance() {
         Horloge horloge = new Horloge();

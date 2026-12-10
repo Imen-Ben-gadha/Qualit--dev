@@ -27,6 +27,7 @@ import villageperenoel.modele.personnage.Renne;
  */
 class BatimentTest {
 
+    /** Un chalet refuse l'autre sexe et les créatures */
     @Test
     void chaletNonMixte() throws BatimentException {
         Chalet chalet = new Chalet("Chalet", 100, 3, Sexe.MALE);
@@ -37,6 +38,7 @@ class BatimentTest {
                 () -> chalet.accueillir(new Renne("Tornade", Sexe.MALE, 10)));
     }
 
+    /** Un bâtiment plein refuse les nouveaux (capacité 1) */
     @Test
     void batimentPleinRefuseLesPersonnages() throws BatimentException {
         Chalet chalet = new Chalet("Chalet", 100, 1, Sexe.MALE);
@@ -45,6 +47,7 @@ class BatimentTest {
                 () -> chalet.accueillir(new Lutin("Grelot", Sexe.MALE, 100)));
     }
 
+    /** Un personnage ne peut pas entrer deux fois */
     @Test
     void personnageNePeutPasEntrerDeuxFois() throws BatimentException {
         Lutin lutin = new Lutin("Pépin", Sexe.MALE, 300);
@@ -53,6 +56,7 @@ class BatimentTest {
         assertThrows(BatimentException.class, () -> chalet.accueillir(lutin));
     }
 
+    /** Dans un chalet, on se repose */
     @Test
     void chaletFaitReposer() throws BatimentException {
         Lutin lutin = new Lutin("Pépin", Sexe.MALE, 300);
@@ -62,6 +66,7 @@ class BatimentTest {
         assertTrue(lutin.isEnRepos());
     }
 
+    /** Un enclos n'accepte qu'un seul type de créature */
     @Test
     void enclosAccepteUnSeulTypeDeCreature() throws BatimentException {
         Enclos enclos = new Enclos("Enclos", 100, 4, true);
@@ -73,6 +78,7 @@ class BatimentTest {
                 () -> enclos.accueillir(new Lutin("Pépin", Sexe.MALE, 300)));
     }
 
+    /** L'atelier fait travailler les lutins et refuse les elfes postiers */
     @Test
     void atelierFaitTravaillerLesLutins() throws BatimentException {
         Atelier atelier = new Atelier("Atelier", 100, 4);
@@ -85,6 +91,7 @@ class BatimentTest {
         assertTrue(lutin.getMagie() > Personnage.MAGIE_DEPART);
     }
 
+    /** Le bureau de poste n'accepte que les elfes postiers */
     @Test
     void bureauDePosteNAccepteQueLesElfesPostiers() throws BatimentException {
         BureauDePoste bureauDePoste = new BureauDePoste("Poste", 100, 4);
@@ -93,6 +100,7 @@ class BatimentTest {
                 () -> bureauDePoste.accueillir(new Lutin("Pépin", Sexe.MALE, 300)));
     }
 
+    /** Un enfant se divertit même dans une confiserie */
     @Test
     void enfantSeDivertitPartout() throws BatimentException {
         Confiserie confiserie = new Confiserie("Confiserie", 100, 4, new Reserve("Réserve", 50, 10));
@@ -102,6 +110,7 @@ class BatimentTest {
         assertTrue(enfant.getMagie() > Personnage.MAGIE_DEPART);
     }
 
+    /** La confiserie nourrit avec la nourriture de la réserve */
     @Test
     void confiserieNourritAvecLaReserve() throws BatimentException {
         Reserve reserve = new Reserve("Réserve", 50, 10);
@@ -115,6 +124,7 @@ class BatimentTest {
         assertEquals(0, reserve.getQuantite(Nourriture.BISCUIT));
     }
 
+    /** La réserve est limitée (8 demandés, 5 stockés) et n'accueille personne */
     @Test
     void reserveEstLimiteeEtNAccueillePersonne() {
         Reserve reserve = new Reserve("Réserve", 50, 5);
@@ -126,6 +136,7 @@ class BatimentTest {
         assertThrows(EntretienImpossibleException.class, () -> reserve.entretenir());
     }
 
+    /** On n'entretient qu'un bâtiment sale et vide */
     @Test
     void entretienDemandeBatimentSaleEtVide() throws BatimentException {
         BoutiqueDeJouets boutique = new BoutiqueDeJouets("Boutique", 100, 4);
@@ -141,6 +152,7 @@ class BatimentTest {
         assertEquals(Proprete.BON, boutique.getProprete());
     }
 
+    /** L'aire de jeux se salit deux fois plus vite */
     @Test
     void aireDeJeuxSeSalitPlusVite() {
         AireDeJeux aireDeJeux = new AireDeJeux("Aire", 100, 4);
@@ -149,6 +161,7 @@ class BatimentTest {
         assertFalse(aireDeJeux.estInterieur());
     }
 
+    /** Les morts sont retirés avec un itérateur */
     @Test
     void mortsRetiresAvecIterateur() throws BatimentException {
         EcoleDeMagie ecoleDeMagie = new EcoleDeMagie("École", 100, 4);
@@ -161,6 +174,7 @@ class BatimentTest {
         assertThrows(PersonnageInterditException.class, () -> ecoleDeMagie.accueillir(lutin));
     }
 
+    /** Le stock est générique : il marche aussi avec des chaînes */
     @Test
     void stockEstGenerique() {
         Stock<String> stock = new Stock<String>(3);

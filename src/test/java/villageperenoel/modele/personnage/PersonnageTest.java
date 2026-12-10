@@ -18,6 +18,7 @@ import villageperenoel.modele.enums.TypePersonnage;
  */
 class PersonnageTest {
 
+    /** Un nouveau personnage a la magie de départ, pas de faim, et il est vivant */
     @Test
     void nouveauPersonnageALaMagieDeDepart() {
         Personnage lutin = new Lutin("Pépin", Sexe.MALE, 300);
@@ -26,6 +27,7 @@ class PersonnageTest {
         assertTrue(lutin.isVivant());
     }
 
+    /** La magie reste entre 0 et MAX (500 dépasse exprès les deux bornes) */
     @Test
     void magieResteEntreZeroEtMax() {
         Personnage renne = new Renne("Tornade", Sexe.MALE, 10);
@@ -35,6 +37,7 @@ class PersonnageTest {
         assertEquals(0, renne.getMagie());
     }
 
+    /** On ne mange pas en se reposant ; 30 de faim moins 25 de gruau donne 5 */
     @Test
     void nePeutPasMangerEnSeReposant() {
         Personnage elfePostier = new ElfePostier("Timbre", Sexe.MALE, 90);
@@ -46,6 +49,7 @@ class PersonnageTest {
         assertEquals(5, elfePostier.getFaim());
     }
 
+    /** Travailler augmente la magie de GAIN_ACTIVITE */
     @Test
     void travaillerAugmenteLaMagie() {
         ElfePostier elfePostier = new ElfePostier("Timbre", Sexe.MALE, 90);
@@ -54,6 +58,7 @@ class PersonnageTest {
         assertTrue(elfePostier.isAuTravail());
     }
 
+    /** La magie d'un enfant compte double (règle du sujet) */
     @Test
     void magieEnfantCompteDouble() {
         EnfantVisiteur enfant = new EnfantVisiteur("Léa", Sexe.FEMELLE, 8);
@@ -61,6 +66,7 @@ class PersonnageTest {
         assertEquals(Personnage.MAGIE_DEPART + 2 * Personnage.GAIN_ACTIVITE, enfant.getMagie());
     }
 
+    /** Émettre un son rend bruyant, calmer rend silencieux */
     @Test
     void emettreUnSonRendBruyant() {
         Personnage fee = new FeeDeNoel("Aurore", Sexe.FEMELLE, 480);
@@ -70,6 +76,7 @@ class PersonnageTest {
         assertFalse(fee.isBruyant());
     }
 
+    /** Le bonhomme de neige fond après TOURS_MAX_INTERIEUR tours à l'intérieur */
     @Test
     void bonhommeFondEnInterieur() {
         BonhommeDeNeige bonhomme = new BonhommeDeNeige("Flocon", Sexe.MALE, 1);
@@ -80,6 +87,7 @@ class PersonnageTest {
         assertFalse(bonhomme.isVivant());
     }
 
+    /** Dehors, le bonhomme de neige ne fond jamais */
     @Test
     void bonhommeNeFondPasDehors() {
         BonhommeDeNeige bonhomme = new BonhommeDeNeige("Flocon", Sexe.MALE, 1);
@@ -89,6 +97,7 @@ class PersonnageTest {
         assertEquals(0, bonhomme.getToursEnInterieur());
     }
 
+    /** Une farce aide les humanoïdes et gêne les créatures, pas le farceur */
     @Test
     void farceAideLesHumanoidesEtGeneLesCreatures() {
         Lutin lutin = new Lutin("Pépin", Sexe.MALE, 300);
@@ -105,6 +114,7 @@ class PersonnageTest {
         assertEquals(Personnage.MAGIE_DEPART, lutin.getMagie());
     }
 
+    /** La fabrique crée un objet de la bonne classe */
     @Test
     void fabriqueCreeLeBonType() {
         assertTrue(FabriquePersonnage.creer(TypePersonnage.LYCANTHROPE, "Fenrir", Sexe.MALE, 40) instanceof Lycanthrope);
