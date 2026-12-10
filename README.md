@@ -59,6 +59,9 @@ La conception (diagrammes UML) est décrite dans la spécification (`docs/specif
 | Aymen | Bâtiments ; village, Père Noël et horloge ; spécification et manuel |
 | Rayan | Colonie de lycanthropes ; simulation du village et menu |
 
+## JavaDoc
+Javadoc : ouvrir docs/javadoc/index.html
+
 # Historique des prompts IA
 
 [docs/prompts.md](docs/prompts.md).
