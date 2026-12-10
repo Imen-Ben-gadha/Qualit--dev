@@ -137,6 +137,7 @@ public class Colonie {
      */
     private void faireEvoluerHierarchies() {
         for (Meute meute : this.meutes) {
+            meute.reformerCoupleAlpha();
             ArrayList<Lycanthrope> membres = meute.getMembres();
             if (membres.size() >= 2) {
                 Lycanthrope agresseur = membres.get(this.aleatoire.nextInt(membres.size()));

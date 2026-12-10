@@ -182,4 +182,15 @@ class MeuteTest {
         }
         assertEquals(20, colonie.getTour());
     }
+
+    @Test
+    void coupleAlphaReconstitueApresDepartDuMale() {
+        this.meute.creerHierarchie();
+        this.fenrir.quitterMeute();
+        assertNull(this.meute.getCouple());
+        assertTrue(this.meute.reformerCoupleAlpha());
+        assertSame(this.akela, this.meute.getCouple().getMale());
+        assertEquals(Rang.ALPHA, this.akela.getRang());
+        assertFalse(this.meute.reformerCoupleAlpha());
+    }
 }
