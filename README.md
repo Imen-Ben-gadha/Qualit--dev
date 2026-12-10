@@ -59,20 +59,4 @@ La conception (diagrammes UML) est décrite dans la spécification (`docs/specif
 
 # Historique des prompts IA
 
-## Pendant le développement
-
-- Comment corriger ce bug ?
-- Comment régler ce conflit git ?
-- Quels tests sont implémentés pour la fonction suivante ..
-- Liste-moi le plus important à corriger
-- Répartis les tâches et construit les issues.
-- Pourquoi ce test ne passe-t-il toujours pas ?
-- Comment implémenter cette fonction … ? Ne me donne pas le code fait.
-
-## Utilisés à la fin du projet
-
-- Est ce que le code remplit bien la demande du projet ?
-- Que nous manque-t-il au projet ?
-- Le projet suit il bien les consignes ?
-- Traduit le code et les classes en anglais pour respecter la convention de nommage exigé.
-- Comment généré la documentation JavaDoc avec maven ? 
+Fichier prompt.md
