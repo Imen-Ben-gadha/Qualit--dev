@@ -24,8 +24,11 @@ import villageperenoel.modele.village.Village;
  * Crée le village de départ de la partie, avec ses bâtiments et ses habitants
  */
 public final class CreationVillage {
+    /** 5000 m² : les bâtiments de départ en occupent 4000, il reste de la place */
     private static final double SUPERFICIE_MAX = 5000;
+    /** 80 places : les bâtiments de départ en offrent 68 */
     private static final int CAPACITE_MAX = 80;
+    /** 8 de chaque nourriture au départ, 30 au maximum (quantités limitées) */
     private static final int NOURRITURE_DEPART = 8;
     private static final int NOURRITURE_MAX = 30;
 

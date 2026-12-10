@@ -13,6 +13,7 @@ import villageperenoel.modele.personnage.Lycanthrope;
  * Simulation de la colonie de lycanthropes (TD4), tour par tour
  */
 public class SimulationColonie {
+    /** 15 tours : trois saisons des amours */
     public static final int TOURS_MAX = 15;
 
     private final Colonie colonie;

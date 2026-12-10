@@ -14,6 +14,7 @@ import villageperenoel.modele.village.Village;
  */
 public class Menu {
     private static final int CHOIX_INVALIDE = -1;
+    /** 9 et pas 0 pour ne pas quitter par erreur (0 finit le tour) */
     private static final int CHOIX_QUITTER = 9;
 
     private final Scanner scanner;

@@ -19,11 +19,15 @@ import villageperenoel.modele.village.Village;
  * au Père Noël (donc à l'utilisateur), avec un nombre d'actions limité
  */
 public class Simulation {
+    /** 3 actions : assez pour réagir, pas assez pour tout régler */
     public static final int ACTIONS_PAR_TOUR = 3;
+    /** 24 tours, comme 24 heures avant la nuit de Noël : la partie finit forcément */
     public static final int TOURS_MAX = 24;
+    /** Victoire à 80 % et défaite à 20 % de la magie maximale, autour du départ à 50 % */
     private static final int POURCENTAGE_VICTOIRE = 80;
     private static final int POURCENTAGE_DEFAITE = 20;
 
+    /** Chances en % des événements de chaque tour : la faim est la plus fréquente */
     private static final int CHANCE_FAIM = 50;
     private static final int CHANCE_FATIGUE = 40;
     private static final int CHANCE_SALISSURE = 25;
@@ -32,6 +36,7 @@ public class Simulation {
     private static final int CHANCE_FARCEUR = 15;
     private static final int CHANCE_SAGE = 40;
 
+    /** À 80 de faim ou de fatigue on perd 3 de magie ; une rencontre funèbre en fait perdre 25 (« drastiquement ») */
     private static final int SEUIL_EPUISEMENT = 80;
     private static final int PERTE_EPUISEMENT = 3;
     private static final int PERTE_RENCONTRE_FUNEBRE = 25;
