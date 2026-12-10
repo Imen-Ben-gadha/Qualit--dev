@@ -23,6 +23,7 @@ public class EspritDuNord extends Creature implements EtreFantastique {
         return "Ouuuuu...";
     }
 
+    /** 3 : esprit puissant, mais moins dangereux qu'un lycanthrope */
     @Override
     public int getDangerosite() {
         return 3;

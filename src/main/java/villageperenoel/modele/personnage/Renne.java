@@ -23,6 +23,7 @@ public class Renne extends Creature {
         return "Brrrâme !";
     }
 
+    /** 1 : le renne est herbivore, presque inoffensif */
     @Override
     public int getDangerosite() {
         return 1;

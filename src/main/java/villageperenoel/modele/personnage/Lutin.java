@@ -8,8 +8,10 @@ import villageperenoel.modele.enums.Sexe;
 /**
  * Lutin : il travaille, se divertit, se comporte en être fantastique
  * et peut devenir temporairement un lutin farceur
+ * Farceur est un booléen car la transformation est temporaire (un objet ne change pas de classe)
  */
 public class Lutin extends Humanoide implements Travailleur, Divertissant, EtreFantastique {
+    /** 2 : le sujet dit que les farces font varier la magie « légèrement », donc moins qu'une activité (5) */
     public static final int EFFET_FARCE = 2;
 
     private boolean farceur;

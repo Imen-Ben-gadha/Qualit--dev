@@ -4,6 +4,7 @@ import java.util.Comparator;
 
 /**
  * Compare deux personnages selon leur magie de Noël (utilisé pour le classement)
+ * Un Comparator plutôt que Comparable : le même tri sert aussi à classer les loups par niveau
  */
 public class ComparateurMagie implements Comparator<Personnage> {
 

@@ -16,8 +16,11 @@ import villageperenoel.modele.lycanthrope.Meute;
  * un rang, un niveau, un facteur d'impétuosité et une meute (ou il est solitaire)
  */
 public class Lycanthrope extends Creature implements EtreFantastique {
+    /** 50 : force moyenne pour le lycanthrope du village (le TD3 n'utilise pas la force) */
     private static final int FORCE_PAR_DEFAUT = 50;
+    /** 0,3 : caractère plutôt calme (l'impétuosité va de 0 à 1) */
     private static final double IMPETUOSITE_PAR_DEFAUT = 0.3;
+    /** 5 % : même le meilleur loup garde un petit risque de quitter la colonie */
     private static final int CHANCE_DEPART_MIN = 5;
 
     private CategorieAge categorieAge;
@@ -63,6 +66,7 @@ public class Lycanthrope extends Creature implements EtreFantastique {
         return "Aouuuuuh !";
     }
 
+    /** 5 : le plus dangereux, le sujet dit « en particulier par les lycanthropes » */
     @Override
     public int getDangerosite() {
         return 5;
@@ -77,6 +81,7 @@ public class Lycanthrope extends Creature implements EtreFantastique {
     /**
      * Niveau : critère de qualité subjectif d'un lycanthrope, calculé
      * en fonction de la catégorie d'âge, de la force, du facteur de domination et du rang
+     * La domination compte double car c'est une victoire prouvée ; un adulte gagne 10, un vieux 5
      *
      * @return le niveau
      */

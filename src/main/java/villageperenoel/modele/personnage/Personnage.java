@@ -10,10 +10,15 @@ import villageperenoel.modele.enums.Sexe;
  * Invariant : la faim, la fatigue et la magie sont toujours entre 0 et MAX
  */
 public abstract class Personnage {
+    /** Échelle de 0 à 100 : les indicateurs se lisent comme des pourcentages */
     public static final int MAX = 100;
+    /** 50 : à égale distance de la victoire (80 %) et de la défaite (20 %) */
     public static final int MAGIE_DEPART = 50;
+    /** 5 : il faut une dizaine d'activités pour atteindre le maximum */
     public static final int GAIN_ACTIVITE = 5;
+    /** 20 : un repos compense la fatigue de 4 activités */
     private static final int RECUPERATION_REPOS = 20;
+    /** 5 : une activité fatigue autant qu'elle rapporte de magie */
     private static final int FATIGUE_ACTIVITE = 5;
 
     private final String nom;

@@ -2,6 +2,7 @@ package villageperenoel.modele.enums;
 
 /**
  * Sortes de nourriture du village, chacune avec sa valeur nutritive
+ * Le gruau d'avoine est un vrai repas (le plus nourrissant) ; les friandises nourrissent peu
  */
 public enum Nourriture {
     BISCUIT(10),

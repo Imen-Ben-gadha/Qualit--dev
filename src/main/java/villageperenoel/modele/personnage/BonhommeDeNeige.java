@@ -6,6 +6,7 @@ import villageperenoel.modele.enums.Sexe;
  * Bonhomme de neige vivant : il fond s'il reste trop longtemps en intérieur
  */
 public class BonhommeDeNeige extends Creature implements EtreFantastique {
+    /** 3 tours : le joueur a le temps de le ressortir avant qu'il fonde */
     public static final int TOURS_MAX_INTERIEUR = 3;
 
     private int toursEnInterieur;
@@ -27,6 +28,7 @@ public class BonhommeDeNeige extends Creature implements EtreFantastique {
         return "Crrrouch !";
     }
 
+    /** 2 : peu dangereux, mais plus qu'un renne car c'est une créature magique */
     @Override
     public int getDangerosite() {
         return 2;
