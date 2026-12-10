@@ -38,5 +38,13 @@
 | Génération de la Javadoc | Comment générer la Javadoc avec Maven depuis VS Code ? | Commande `mvn clean javadoc:javadoc javadoc:test-javadoc`. | Livrable « documentation générée par la Javadoc ». |
 | Commits | Découper les modifications en plusieurs commits. | Six commits thématiques au lieu d'un seul. | Historique Git plus clair. |
 | Comparaison | Comparer notre projet à un autre projet et dire ce qu'on pourrait améliorer. | Ajout des `package-info.java`, du type scellé et de ce fichier ; pistes pour la suite. | Amélioration de la qualité avant le rendu. |
-
-Les autres prompts utilisés par l'équipe pendant le développement sont listés dans le `README.md`, section « Historique des prompts IA ».
+| Correction de bugs | Comment corriger ce bug ? | Explication de la cause du bug et piste de correction. | Corriger nous-mêmes en comprenant l'erreur. |
+| Conflits Git | Comment régler ce conflit Git ? | Explication du conflit et des commandes pour le résoudre. | Fusionner le travail de chacun sans perdre de code. |
+| Tests existants | Quels tests sont implémentés pour la fonction suivante… ? | Liste des tests qui couvrent la fonction et des cas non testés. | Savoir quels tests ajouter. |
+| Test en échec | Pourquoi ce test ne passe-t-il toujours pas ? | Explication de la différence entre le résultat attendu et le résultat obtenu. | Corriger le code ou le test. |
+| Apprentissage | Comment implémenter cette fonction… ? Ne me donne pas le code fait. | Étapes et notions à utiliser, sans le code complet. | Écrire le code nous-mêmes et pouvoir l'expliquer. |
+| Priorités | Liste-moi le plus important à corriger. | Corrections classées selon le barème et le temps nécessaire (bug du couple α, Javadoc, intégration continue, type scellé…). | Organiser la dernière journée. |
+| Vérification finale | Est-ce que le code remplit bien la demande du projet ? | Comparaison du code avec les règles des TD3 et TD4. | Repérer les règles manquantes. |
+| Manques | Que nous manque-t-il pour le projet ? | Liste des livrables et des points du barème encore absents. | Compléter le rendu. |
+| Consignes | Le projet suit-il bien les consignes ? | Vérification des livrables et du barème du sujet. | Éviter d'oublier un élément obligatoire. |
+| Nommage en anglais | Traduis le code et les classes en anglais pour respecter la convention de nommage exigée. | Traduction appliquée : Traduction faite sauf pour la documentation. | Garder un code que toute l'équipe peut expliquer à l'oral. |
