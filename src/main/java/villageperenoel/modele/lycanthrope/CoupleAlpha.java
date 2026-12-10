@@ -11,10 +11,13 @@ import villageperenoel.modele.personnage.Lycanthrope;
  * Couple α d'une meute : le seul couple légitime, qui a le droit de se reproduire
  */
 public class CoupleAlpha {
+    /** Une portée compte de 1 à 7 louveteaux */
     private static final int PORTEE_MAX = 7;
+    /** Force des jeunes entre 10 et 39 : plus faibles que les adultes */
     private static final int FORCE_MIN_JEUNE = 10;
     private static final int ECART_FORCE_JEUNE = 30;
 
+    /** Compteur partagé (static) pour donner un nom unique à chaque louveteau */
     private static int compteurJeunes = 0;
 
     private final Lycanthrope male;

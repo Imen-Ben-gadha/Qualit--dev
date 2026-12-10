@@ -14,7 +14,9 @@ import villageperenoel.outils.Tri;
  * Meute de lycanthropes, organisée selon une hiérarchie stricte dirigée par le couple α
  */
 public class Meute {
+    /** -3 : il faut plusieurs échecs pour perdre un rang */
     public static final int SEUIL_PERTE_RANG = -3;
+    /** Un adulte sous 60 % de la force moyenne devient ω */
     private static final double RATIO_FORCE_OMEGA = 0.6;
 
     private final String nom;

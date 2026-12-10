@@ -15,12 +15,15 @@ import villageperenoel.modele.personnage.Lycanthrope;
  * Gère l'aspect temporel de la colonie (un appel à jouerUnTour = un intervalle de temps)
  */
 public class Colonie {
+    /** Tous les 5 tours, pour que les meutes ne grossissent pas trop vite */
     public static final int PERIODE_SAISON_DES_AMOURS = 5;
+    /** Chances en % par tour : faibles pour qu'il ne se passe que quelques événements à chaque tour */
     private static final int CHANCE_VIEILLIR = 10;
     private static final int CHANCE_HUMAIN = 5;
     private static final int CHANCE_DISPERSION = 10;
 
     private final ArrayList<Meute> meutes;
+    /** LinkedList : on ajoute et on retire souvent des solitaires */
     private final LinkedList<Lycanthrope> solitaires;
     private final Random aleatoire;
     private int tour;
