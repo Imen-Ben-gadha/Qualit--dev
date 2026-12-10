@@ -32,15 +32,15 @@ Projet : simulation du **village du Père Noël** (TD3) et d'une **colonie de ly
 
 | Paquetage | Rôle |
 |---|---|
-| `villageperenoel` | Point d'entrée (`Main`) |
-| `controleur` | Boucles de jeu (village et colonie), menu, création du village |
+| `santavillage` | Point d'entrée (`Main`) |
+| `controller` | Boucles de jeu (village et colonie), menu, création du village |
 | `exception` | Exceptions vérifiées des bâtiments et du village |
-| `modele.personnage` | Hiérarchie des personnages, interfaces, fabrique, comparateur |
-| `modele.batiment` | Bâtiments, stock générique |
-| `modele.village` | Village, Père Noël, horloge |
-| `modele.lycanthrope` | Meute, couple α, hurlements, colonie |
-| `modele.enums` | Énumérations |
-| `outils` | Tri par insertion |
+| `model.character` | Hiérarchie des personnages, interfaces, fabrique, comparateur |
+| `model.building` | Bâtiments, stock générique |
+| `model.village` | Village, Père Noël, horloge |
+| `model.werewolf` | Meute, couple α, hurlements, colonie |
+| `model.enums` | Énumérations |
+| `util` | Tri par insertion |
 
 ### 1.3 Diagrammes de classes UML
 
@@ -49,26 +49,27 @@ le fichier `diagramme-uml.drawio` (à ouvrir sur app.diagrams.net) et les images
 
 **Village du Père Noël (TD3)**
 
-![Diagramme UML du village du Père Noël](uml/uml-pere-noel.png)
+![Diagramme UML du village du Père Noël](uml/uml-pere-noel.svg)
 
 **Colonie de lycanthropes (TD4)**
 
-![Diagramme UML de la colonie de lycanthropes](uml/uml-loup-garou.png)
+![Diagramme UML de la colonie de lycanthropes](uml/uml-loup-garou.svg)
 
 ### 1.4 Choix techniques (notions du cours)
 
 | Notion | Où | Pourquoi |
 |---|---|---|
-| Héritage, classes abstraites | `Personnage`, `Humanoide`, `Creature`, `Batiment` | Le code commun est écrit une fois, chaque sous-classe complète les méthodes abstraites |
-| Interfaces | `Travailleur`, `Divertissant`, `EtreFantastique` | Un même personnage peut avoir plusieurs comportements |
-| Polymorphisme | `EnfantVisiteur.augmenterMagie()` | La magie d'un enfant compte double |
-| Généricité | `Stock<T>`, `Tri.triParInsertion` | Code réutilisable pour n'importe quel type |
-| Collections et itérateurs | `ArrayList`, `LinkedList` (solitaires), `HashMap` (stock), `Iterator` dans `Batiment` et `Colonie` | Retirer des éléments pendant un parcours |
-| Exceptions | `BatimentException` (et 3 sous-classes), `VillageException` | Signaler une action impossible, traitée par le menu |
-| Modèles de conception | `PereNoel` (Singleton), `FabriquePersonnage` (Fabrique) | Un seul Père Noël ; création des personnages centralisée |
-| Thread | `Horloge` (`Runnable`, `synchronized`) | L'heure du village avance en parallèle du jeu |
-| Algorithme de tri | `Tri.triParInsertion` avec `ComparateurMagie` et `ComparateurNiveau` | Classement par magie et hiérarchie de meute ; tri stable en O(n²) |
+| Héritage, classes abstraites | `GameCharacter`, `Humanoid`, `Creature`, `Building` | Le code commun est écrit une fois, chaque sous-classe complète les méthodes abstraites |
+| Interfaces | `Worker`, `Entertainer`, `FantasticBeing` | Un même personnage peut avoir plusieurs comportements |
+| Polymorphisme | `VisitingChild.increaseMagic()` | La magie d'un enfant compte double |
+| Généricité | `Stock<T>`, `Sorting.insertionSort` | Code réutilisable pour n'importe quel type |
+| Collections et itérateurs | `ArrayList`, `LinkedList` (solitaires), `HashMap` (stock), `Iterator` dans `Building` et `Colony` | Retirer des éléments pendant un parcours |
+| Exceptions | `BuildingException` (et 3 sous-classes), `VillageException` | Signaler une action impossible, traitée par le menu |
+| Modèles de conception | `Santa` (Singleton), `CharacterFactory` (Fabrique) | Un seul Père Noël ; création des personnages centralisée |
+| Thread | `Clock` (`Runnable`, `synchronized`) | L'heure du village avance en parallèle du jeu |
+| Algorithme de tri | `Sorting.insertionSort` avec `MagicComparator` et `LevelComparator` | Classement par magie et hiérarchie de meute ; tri stable en O(n²) |
 | Tests | JUnit 5, JaCoCo | Vérifier chaque règle des TD |
+| Convention de nommage | Tout le code (paquetages, classes, méthodes, attributs, constantes) | Identifiants en anglais, comme l'exige le sujet ; les textes affichés au joueur et la Javadoc restent en français |
 
 ---
 

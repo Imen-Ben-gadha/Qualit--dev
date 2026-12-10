@@ -8,13 +8,13 @@ Projet de Qualité de développement (IUT, S3) : simulation en Java
 
 Prérequis : Java 21 (ou plus) et Maven.
 
-Dans IntelliJ ou VS Code : ouvrir le projet, puis lancer la classe `villageperenoel.Main`.
+Dans IntelliJ ou VS Code : ouvrir le projet, puis lancer la classe `santavillage.Main`.
 
 En ligne de commande :
 
 ```bash
 mvn compile
-mvn exec:java -Dexec.mainClass=villageperenoel.Main
+mvn exec:java -Dexec.mainClass=santavillage.Main
 ```
 
 Au démarrage, choisir :
@@ -37,15 +37,15 @@ L'intégration continue (GitHub Actions, `.github/workflows/ci.yml`) lance les t
 
 | Paquetage | Contenu |
 |---|---|
-| `villageperenoel` | `Main` : point d'entrée |
-| `villageperenoel.controleur` | Simulation du village, menu, création du village, simulation de la colonie |
-| `villageperenoel.exception` | Exceptions des bâtiments et du village |
-| `villageperenoel.modele.personnage` | Personnages, interfaces de comportement, fabrique, comparateur |
-| `villageperenoel.modele.batiment` | Bâtiments et stock générique |
-| `villageperenoel.modele.village` | Village, Père Noël, horloge |
-| `villageperenoel.modele.lycanthrope` | Meute, couple α, hurlements, colonie |
-| `villageperenoel.modele.enums` | Énumérations (sexe, nourriture, rang...) |
-| `villageperenoel.outils` | Tri par insertion |
+| `santavillage` | `Main` : point d'entrée |
+| `santavillage.controller` | Simulation du village, menu, création du village, simulation de la colonie |
+| `santavillage.exception` | Exceptions des bâtiments et du village |
+| `santavillage.model.character` | Personnages, interfaces de comportement, fabrique, comparateur |
+| `santavillage.model.building` | Bâtiments et stock générique |
+| `santavillage.model.village` | Village, Père Noël, horloge |
+| `santavillage.model.werewolf` | Meute, couple α, hurlements, colonie |
+| `santavillage.model.enums` | Énumérations (sexe, nourriture, rang...) |
+| `santavillage.util` | Tri par insertion |
 
 La conception (diagrammes UML) est décrite dans la spécification (`docs/specification.md`).
 
