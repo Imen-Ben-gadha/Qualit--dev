@@ -5,8 +5,9 @@ import villageperenoel.modele.enums.Sexe;
 /**
  * Créature : renne, lycanthrope, bonhomme de neige ou esprit du Nord
  * Les créatures peuvent dévorer des humanoïdes lors d'une rencontre funèbre
+ * Non scellée (non-sealed) : le renne, le lycanthrope, le bonhomme de neige et l'esprit peuvent en hériter librement
  */
-public abstract class Creature extends Personnage {
+public abstract non-sealed class Creature extends Personnage {
 
     /**
      * Constructeur

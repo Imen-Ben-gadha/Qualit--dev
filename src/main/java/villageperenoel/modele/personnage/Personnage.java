@@ -6,10 +6,11 @@ import villageperenoel.modele.enums.Sexe;
 /**
  * Personnage du village du Père Noël
  * Classe abstraite : un personnage est soit un humanoïde, soit une créature
+ * Scellée (sealed) : seules Humanoide et Creature ont le droit d'en hériter, comme le veut le sujet
  *
  * Invariant : la faim, la fatigue et la magie sont toujours entre 0 et MAX
  */
-public abstract class Personnage {
+public abstract sealed class Personnage permits Humanoide, Creature {
     /** Échelle de 0 à 100 : les indicateurs se lisent comme des pourcentages */
     public static final int MAX = 100;
     /** 50 : à égale distance de la victoire (80 %) et de la défaite (20 %) */
