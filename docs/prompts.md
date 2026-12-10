@@ -31,7 +31,7 @@
 | Nomenclature | Remettre tous les noms en français et organiser les dossiers en `src/main/java` sans dossier inutile. | Paquetages `villageperenoel.*`, structure Maven standard. | Projet lisible et conforme à Maven. |
 | Notions du cours | À quoi servent `sealed` et `Comparable`, et où en parle-t-on dans le cours ? | Explication des deux notions et de leur place dans les CM. | Choisir les notions à utiliser et savoir les justifier. |
 | Nettoyage | Enlever les commentaires inutiles et garder uniquement la Javadoc. | Code allégé, commentaires `//` supprimés. | Code plus lisible. |
-| Diagrammes UML | Faire le diagramme UML du Père Noël et des loups-garous au format draw.io. | Diagrammes de classes générés à partir du code. | Documentation de conception. |
+| Diagrammes UML | Corrige le diagramme UML du Père Noël et des loups-garous au format draw.io. | Diagrammes de classes modifié à partir du code. | Documentation de conception. |
 | Intégration continue | Expliquer ce qu'est l'intégration continue et comment l'ajouter. | Fichier `.github/workflows/ci.yml` (compilation et tests à chaque push). | Critère du barème (tests et intégration continue). |
 | Clôture des issues | Donner les commentaires pour fermer chaque issue en la reliant aux commits. | Un commentaire par issue avec le numéro du commit. | Lier la gestion de projet au code. |
 | Javadoc | Compléter la Javadoc en expliquant pourquoi on a choisi chaque valeur, en une phrase, et documenter les tests. | Une phrase de justification sur les constantes et les choix importants, une ligne par test. | Demande de l'enseignant pour la Javadoc. |
