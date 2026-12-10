@@ -60,7 +60,7 @@ La conception (diagrammes UML) est décrite dans la spécification (`docs/specif
 | Rayan | Colonie de lycanthropes ; simulation du village et menu |
 
 ## JavaDoc
-Javadoc : ouvrir [docs/javadoc/index.html].(docs/javadoc/index.html)
+Javadoc : ouvrir docs/javadoc/index.html dans le livrable 
 
 
 # Historique des prompts IA
