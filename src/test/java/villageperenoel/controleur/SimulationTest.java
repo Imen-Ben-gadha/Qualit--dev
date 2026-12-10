@@ -21,6 +21,7 @@ import villageperenoel.modele.village.Village;
  */
 class SimulationTest {
 
+    /** Le village de départ a 14 personnages et tient dans sa superficie */
     @Test
     void villageDeDepartA14Personnages() throws VillageException, BatimentException {
         Village village = CreationVillage.creerVillage();
@@ -28,6 +29,7 @@ class SimulationTest {
         assertTrue(village.getSuperficieOccupee() <= village.getSuperficieMax());
     }
 
+    /** Dix tours d'événements se déroulent sans erreur */
     @Test
     void evenementsDuTourSansErreur() throws VillageException, BatimentException {
         Village village = CreationVillage.creerVillage();
@@ -38,6 +40,7 @@ class SimulationTest {
         assertTrue(village.getMagieTotale() > 0);
     }
 
+    /** Taper 9 quitte la partie au premier tour */
     @Test
     void partieFinitQuandLeJoueurQuitte() throws VillageException, BatimentException {
         Village village = CreationVillage.creerVillage();
@@ -46,6 +49,7 @@ class SimulationTest {
         assertEquals(1, simulation.getTour());
     }
 
+    /** La partie finit au plus tard après TOURS_MAX tours */
     @Test
     void partieFinitAuPlusTardLaNuitDeNoel() throws VillageException, BatimentException {
         Village village = CreationVillage.creerVillage();
@@ -70,6 +74,7 @@ class SimulationTest {
         assertEquals(2, village.getBatiments().get(3).getNombrePersonnages());
     }
 
+    /** Un humanoïde au repos ou bruyant se fait plus facilement dévorer */
     @Test
     void humanoideAuReposEstUneProieFacile() {
         Lycanthrope lycanthrope = new Lycanthrope("Fenrir", Sexe.MALE, 40);
@@ -83,6 +88,7 @@ class SimulationTest {
         assertFalse(elfePostier.isAuTravail());
     }
 
+    /** La simulation de la colonie s'arrête quand on tape q */
     @Test
     void simulationColonieSArreteSurQ() {
         SimulationColonie simulation = new SimulationColonie(SimulationColonie.creerColonie(new Random(1)),

@@ -30,6 +30,7 @@ class MeuteTest {
     private Lycanthrope grisou;
     private Lycanthrope raksha;
 
+    /** Meute recréée avant chaque test, pour que les tests soient indépendants */
     @BeforeEach
     void creerMeute() {
         this.meute = new Meute("Meute test");
@@ -46,6 +47,7 @@ class MeuteTest {
         this.meute.creerHierarchie();
     }
 
+    /** Les plus forts de chaque sexe forment le couple α, les suivants sont β */
     @Test
     void hierarchieCommenceParLeCoupleAlpha() {
         assertSame(this.fenrir, this.meute.getCouple().getMale());
@@ -55,6 +57,7 @@ class MeuteTest {
         assertEquals(Rang.BETA, this.raksha.getRang());
     }
 
+    /** Grisou (force 20) est sous 60 % de la moyenne : il est ω */
     @Test
     void adulteFaibleEstOmega() {
         assertEquals(Rang.OMEGA, this.grisou.getRang());
@@ -75,6 +78,7 @@ class MeuteTest {
         assertSame(this.akela, this.meute.getCouple().getMale());
     }
 
+    /** Un α qui domine un inférieur garde son rang */
     @Test
     void alphaQuiDomineUnInferieurGardeSonRang() {
         assertTrue(this.meute.tenterDomination(this.fenrir, this.akela));
@@ -82,18 +86,21 @@ class MeuteTest {
         assertEquals(Rang.BETA, this.akela.getRang());
     }
 
+    /** Une domination ratée fait baisser le facteur de domination */
     @Test
     void dominationRateeBaisseLeFacteur() {
         assertFalse(this.meute.tenterDomination(this.akela, this.fenrir));
         assertEquals(-1, this.akela.getFacteurDomination());
     }
 
+    /** La femelle α ne peut pas être dominée */
     @Test
     void femelleAlphaNePeutPasEtreDominee() {
         assertFalse(this.meute.tenterDomination(this.raksha, this.luna));
         assertEquals(0, this.raksha.getFacteurDomination());
     }
 
+    /** Sous -3 de domination, on perd un rang */
     @Test
     void facteurDominationBasFaitPerdreUnRang() {
         Lycanthrope autre = new Lycanthrope("Baloo", Sexe.MALE, 30, CategorieAge.ADULTE, 64, 0.2);
@@ -106,6 +113,7 @@ class MeuteTest {
         assertEquals(Rang.GAMMA, autre.getRang());
     }
 
+    /** Le dernier de son sexe à un rang le garde */
     @Test
     void dernierDeSonSexeGardeSonRang() {
         for (int i = 0; i < 4; i++) {
@@ -115,6 +123,7 @@ class MeuteTest {
         assertEquals(Rang.BETA, this.raksha.getRang());
     }
 
+    /** Quitter la meute rend solitaire et sans rang */
     @Test
     void quitterLaMeuteRendSolitaire() {
         this.akela.quitterMeute();
@@ -123,6 +132,7 @@ class MeuteTest {
         assertEquals(4, this.meute.getMembres().size());
     }
 
+    /** La reproduction ajoute des jeunes de rang γ (graine fixée) */
     @Test
     void reproductionAjouteDesJeunes() {
         this.meute.lancerReproduction(new Random(1));
@@ -132,6 +142,7 @@ class MeuteTest {
         assertEquals(Rang.GAMMA, jeune.getRang());
     }
 
+    /** Un membre répond au hurlement, l'émetteur ne se répond pas */
     @Test
     void membresRepondentAuHurlementDAppartenance() {
         Hurlement hurlement = this.fenrir.hurler(TypeHurlement.APPARTENANCE);
@@ -141,6 +152,7 @@ class MeuteTest {
         assertNull(this.fenrir.entendre(hurlement));
     }
 
+    /** Un loup vieillit : jeune, adulte, puis vieux */
     @Test
     void lycanthropeVieillit() {
         Lycanthrope jeune = new Lycanthrope("Petit", Sexe.MALE, 1, CategorieAge.JEUNE, 10, 0.1);
@@ -150,6 +162,7 @@ class MeuteTest {
         assertEquals(CategorieAge.VIEUX, jeune.getCategorieAge());
     }
 
+    /** Un mâle et une femelle solitaires fondent une meute */
     @Test
     void deuxSolitairesFondentUneMeute() {
         Colonie colonie = new Colonie(new Random(1));
@@ -160,6 +173,7 @@ class MeuteTest {
         assertTrue(colonie.getSolitaires().isEmpty());
     }
 
+    /** La colonie tourne 20 tours sans erreur */
     @Test
     void colonieTourneSansErreur() {
         Colonie colonie = SimulationColonie.creerColonie(new Random(2));
