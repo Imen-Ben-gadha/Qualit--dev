@@ -12,7 +12,9 @@ package villageperenoel.modele.village;
  *   thread.start();
  */
 public class Horloge implements Runnable {
+    /** 1 seconde réelle par tic */
     private static final int DUREE_TIC = 1000;
+    /** 10 minutes par tic : on voit l'heure avancer pendant la partie */
     private static final int MINUTES_PAR_TIC = 10;
 
     private int heure;

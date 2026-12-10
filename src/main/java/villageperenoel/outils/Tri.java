@@ -5,6 +5,7 @@ import java.util.Comparator;
 
 /**
  * Algorithme de tri
+ * Tri par insertion : simple, stable, et assez rapide pour quelques dizaines de personnages
  */
 public final class Tri {
 

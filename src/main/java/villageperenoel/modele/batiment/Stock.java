@@ -8,6 +8,7 @@ import java.util.HashMap;
  * Exemple : Stock&lt;Nourriture&gt; pour la réserve de nourriture
  *
  * @param <T> type des éléments stockés
+ * Une HashMap car on retrouve directement la quantité de chaque élément par sa clé
  */
 public class Stock<T> {
     private final HashMap<T, Integer> quantites;

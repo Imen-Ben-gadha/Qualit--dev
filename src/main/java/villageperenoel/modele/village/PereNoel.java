@@ -51,6 +51,7 @@ public final class PereNoel {
     /**
      * Transfère un personnage d'un bâtiment à un autre
      * Si l'arrivée refuse le personnage, il reste dans son bâtiment de départ
+     * (on le fait entrer avant de le faire sortir, pour ne jamais le perdre)
      *
      * @param personnage   personnage à déplacer
      * @param depart   bâtiment où il se trouve
