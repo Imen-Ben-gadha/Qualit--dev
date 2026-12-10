@@ -21,7 +21,7 @@
 - Documentation JaCoCo (rapport de couverture des tests)
 - Documentation GitHub Actions (intégration continue) et GitHub Issues (gestion de projet)
 
-## Historique des prompts (assistant IA)
+## Historique des prompts (assistant IA) CLAUDE GEMINI COPILOT
 
 | Tâche | Prompt (résumé) | Résultat | Utilité |
 | --- | --- | --- | --- |
