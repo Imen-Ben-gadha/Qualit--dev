@@ -116,6 +116,29 @@ public class Meute {
     }
 
     /**
+     * Reforme le couple α s'il a disparu (un alpha a quitté la meute
+     * ou s'est transformé en humain) : le mâle adulte le plus fort devient
+     * le nouveau mâle α. Les anciens α restés sans couple redescendent au rang beta.
+     *
+     * @return vrai si un nouveau couple α a été constitué
+     */
+    public boolean reformerCoupleAlpha() {
+        if (this.couple != null) {
+            return false;
+        }
+        Lycanthrope male = this.plusFortAdulte(Sexe.MALE);
+        if (male == null || this.meilleureFemelleAdulte() == null) {
+            return false;
+        }
+        for (Lycanthrope lycanthrope : this.membres) {
+            if (lycanthrope.getRang() == Rang.ALPHA) {
+                lycanthrope.setRang(Rang.BETA);
+            }
+        }
+        this.constituerCoupleAlpha(male);
+        return this.couple != null;
+    }
+    /**
      * Un lycanthrope tente d'en dominer un autre
      * Il n'essaie que s'il considère la cible inférieure ou égale à sa force
      * (en fonction de son impétuosité) et si ce n'est pas la femelle α
