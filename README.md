@@ -75,3 +75,4 @@ La conception (diagrammes UML) est décrite dans la spécification (`docs/specif
 - Que nous manque-t-il au projet ?
 - Le projet suit il bien les consignes ?
 - Traduit le code et les classes en anglais pour respecter la convention de nommage exigé.
+- Comment généré la documentation JavaDoc avec maven ? 
