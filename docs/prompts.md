@@ -37,7 +37,6 @@
 | Javadoc | Compléter la Javadoc en expliquant pourquoi on a choisi chaque valeur, en une phrase, et documenter les tests. | Une phrase de justification sur les constantes et les choix importants, une ligne par test. | Demande de l'enseignant pour la Javadoc. |
 | Génération de la Javadoc | Comment générer la Javadoc avec Maven depuis VS Code ? | Commande `mvn clean javadoc:javadoc javadoc:test-javadoc`. | Livrable « documentation générée par la Javadoc ». |
 | Commits | Découper les modifications en plusieurs commits. | Six commits thématiques au lieu d'un seul. | Historique Git plus clair. |
-| Comparaison | Comparer notre projet à un autre projet et dire ce qu'on pourrait améliorer. | Ajout des `package-info.java`, du type scellé et de ce fichier ; pistes pour la suite. | Amélioration de la qualité avant le rendu. |
 | Correction de bugs | Comment corriger ce bug ? | Explication de la cause du bug et piste de correction. | Corriger nous-mêmes en comprenant l'erreur. |
 | Conflits Git | Comment régler ce conflit Git ? | Explication du conflit et des commandes pour le résoudre. | Fusionner le travail de chacun sans perdre de code. |
 | Tests existants | Quels tests sont implémentés pour la fonction suivante… ? | Liste des tests qui couvrent la fonction et des cas non testés. | Savoir quels tests ajouter. |
